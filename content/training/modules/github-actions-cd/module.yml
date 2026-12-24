@@ -1,0 +1,16 @@
+title: GitHub ActionsでアプリをビルドしてAzureにデプロイする
+description: GitHub ActionsとMicrosoft Azureを使って、デプロイのワークフローを2つ作ります。
+original:
+  title: Build and deploy applications to Azure by using GitHub Actions
+  updated: 2025-01-22
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - 1-introduction
+  - 2-deploy-azure
+  - 2b-manage-workflow-runs
+  - 3-create-workflow-deploy-azure
+  - exercise-2
+  - exercise
+  - 4-knowledge-check
+  - 5-summary

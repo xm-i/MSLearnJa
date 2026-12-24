@@ -1,0 +1,15 @@
+title: GitHub Actionsで開発作業を自動化する
+description: 基本的なアクションを作り、ワークフローで使います。
+original:
+  title: Automate development tasks by using GitHub Actions
+  updated: 2024-10-08
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - 1-introduction
+  - 2-github-actions-automate-development-tasks
+  - 2b-identify-components-workflow
+  - 2c-configure-github-actions-workflow
+  - 3-exercise-create-container-action
+  - 4-knowledge-check
+  - 5-summary

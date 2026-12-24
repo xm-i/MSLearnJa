@@ -1,0 +1,18 @@
+title: EnterpriseでGitHub Actionsを管理する
+description: Enterpriseで使えるGitHub Actionsの機能を知り、使い方を学びます。
+original:
+  title: Manage GitHub Actions in the enterprise
+  updated: 2026-11-13
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - introduction
+  - github-enterprise-models
+  - manage-actions-workflows
+  - control-actions-access-and-use
+  - manage-leverage-reusable-actions
+  - manage-runners
+  - configure-self-hosted-runners
+  - manage-encrypted-secrets
+  - knowledge-check
+  - summary

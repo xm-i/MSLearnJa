@@ -1,0 +1,10 @@
+node_modules
+dist
+.vite-ssg-temp
+.eslintcache
+*.tsbuildinfo
+*.local
+.DS_Store
+
+# 訳す前の英語の下書き
+.work

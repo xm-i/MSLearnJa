@@ -1,0 +1,16 @@
+title: GitHub ActionsでCIのワークフローを組み立てる
+description: プロジェクトに継続的インテグレーション（CI）を取り入れるワークフローを作ります。
+original:
+  title: Build continuous integration workflows by using GitHub Actions
+  updated: 2024-11-15
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - 1-introduction
+  - 2-github-actions-workflows-ci
+  - github-actions-manage-and-debug-workflows
+  - github-actions-essential-features
+  - cache-share-debug-workflows
+  - 3-exercise-ci-workflow-github
+  - 4-knowledge-check
+  - 5-summary

@@ -1,0 +1,16 @@
+title: GitHub ActionsでGitHub Packagesに公開する
+description: コードのライブラリやDockerイメージを、GitHub Packagesに自動で安全に公開します。公開したDockerイメージを、手元で動かす方法も学びます。
+original:
+  title: Leverage GitHub Actions to publish to GitHub Packages
+  updated: 2023-11-26
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - 1-introduction
+  - 2-what-is-github-packages
+  - 2b-publish-using-workflow
+  - 4-knowledge-check-1
+  - 3-exercise-github-packages-docker-registry
+  - 5-github-packages-code-packages
+  - 6-knowledge-check-2
+  - 7-summary

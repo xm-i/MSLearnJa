@@ -1,0 +1,13 @@
+title: GitHub ScriptでGitHubを自動化する
+description: GitHub Scriptを使って、GitHub ActionsからGitHubのAPIを使う方法を学びます。
+original:
+  title: Automate GitHub by using GitHub Script
+  updated: 2025-05-16
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - 1-introduction
+  - 2-what-is-github-script
+  - 3-use-github-script
+  - 4-knowledge-check
+  - 5-summary

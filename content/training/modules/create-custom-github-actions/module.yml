@@ -1,0 +1,14 @@
+title: カスタムアクションを作って公開する
+description: アクションの書き方、必要なメタデータと構文、ワークフローコマンドを学びます。説明とバージョンの付け方のベストプラクティスと、GitHub Marketplaceでの公開の仕方も取り上げます。
+original:
+  title: Create and publish custom GitHub actions
+  updated: 2025-01-30
+  license: CC-BY-4.0
+translated: 2026-12-24
+units:
+  - introduction
+  - create-custom-github-action
+  - publish-custom-github-action
+  - exercise-create-custom-action
+  - knowledge-check
+  - summary

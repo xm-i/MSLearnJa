@@ -1,0 +1,144 @@
+/*
+ * 私訳文庫のデザイントークンと、全体の基本スタイル。
+ * 白い紙に墨の文字、文庫本の帯のような蘇芳色を 1 色だけ使う。
+ * 明るい・暗いは端末の設定に合わせる（light-dark()）。色は必ずここの変数を使う。
+ */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#ffffff, #191617);
+  --surface: light-dark(#f8f6f6, #221e20);
+  --hover: light-dark(#f1ecee, #2c2729);
+  --border: light-dark(#e2dcde, #3a3336);
+  --border-strong: light-dark(#b9aeb2, #63585c);
+
+  --text: light-dark(#211c1e, #ebe6e8);
+  --text-muted: light-dark(#655b5f, #b0a5a9);
+
+  --band: light-dark(#7a1f3c, #5a1a2f);
+  --on-band: #ffffff;
+  --link: light-dark(#8a2446, #f3a9bd);
+  --accent-soft: light-dark(#f8e9ee, #3b232b);
+
+  --note-bg: light-dark(#e9f0f6, #1d2932);
+  --note-text: light-dark(#23506f, #9fcbe8);
+  --tip-bg: light-dark(#e8f3ea, #1c2c21);
+  --tip-text: light-dark(#1f5c33, #98d4a9);
+  --important-bg: light-dark(#f0ebf7, #2a2335);
+  --important-text: light-dark(#553587, #c8b2ec);
+  --caution-bg: light-dark(#fbf1d9, #322816);
+  --caution-text: light-dark(#704a00, #ecc673);
+  --warning-bg: light-dark(#fdeae6, #391f1b);
+  --warning-text: light-dark(#9c2412, #ffb0a0);
+
+  --font-sans:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic Medium', 'Meiryo',
+    'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  --font-mono:
+    'Cascadia Mono', Consolas, ui-monospace, 'SF Mono', Menlo, 'BIZ UDGothic', 'Noto Sans Mono',
+    'Noto Sans Mono CJK JP', monospace;
+
+  --header-height: 3.25rem;
+  --gutter: 1.25rem;
+  /* 本文の 1 行は全角 42 字ほどまで */
+  --measure: 44rem;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.9;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  /* 和文と欧文・数字の間のすき間は、原稿に空白を入れずブラウザに任せる */
+  text-autospace: normal;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+/* #見出し へ移ったとき、固定したヘッダーに隠れないようにする（router.ts の HEADER_OFFSET と同じ） */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+}
+
+p {
+  margin: 0;
+}
+
+/* 和文は斜体にすると読みにくいので、強調は太字で表す */
+em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* サイトの外へ出るリンク */
+a.external::after {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-inline: 0.2em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M4.5 2H2v8h8V7.5M7 1.5h3.5V5M10.5 1.5 5.5 6.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --gutter: 1.75rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+  }
+}

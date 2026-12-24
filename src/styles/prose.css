@@ -1,0 +1,203 @@
+/* Markdown から作った本文（plugins/content/markdown.ts の出力）の見た目 */
+
+.prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.prose h2 {
+  margin-top: 3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.375rem;
+}
+
+.prose h3 {
+  margin-top: 2.25rem;
+  font-size: 1.125rem;
+}
+
+.prose h4 {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+}
+
+.prose :is(h2, h3, h4) + * {
+  margin-top: 0.9rem;
+}
+
+.prose :is(ul, ol) {
+  margin-bottom: 0;
+  padding-inline-start: 1.6em;
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: 0.4rem;
+}
+
+.prose li > * + * {
+  margin-top: 0.75rem;
+}
+
+.prose :not(pre) > code,
+.quiz code {
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  background: var(--hover);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.prose kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.875em;
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.prose hr {
+  margin-block: 2.5rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* 表は幅が足りないとき、表だけを横に動かす */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.prose table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.prose :is(th, td) {
+  min-width: 7rem;
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.prose th {
+  border-bottom-color: var(--border-strong);
+}
+
+.alert {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+}
+
+.alert > * + * {
+  margin-top: 0.75rem;
+}
+
+.alert > .alert-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.alert > .alert-title + * {
+  margin-top: 0.15rem;
+}
+
+.alert-note {
+  background: var(--note-bg);
+}
+
+.alert-note > .alert-title {
+  color: var(--note-text);
+}
+
+.alert-tip {
+  background: var(--tip-bg);
+}
+
+.alert-tip > .alert-title {
+  color: var(--tip-text);
+}
+
+.alert-important {
+  background: var(--important-bg);
+}
+
+.alert-important > .alert-title {
+  color: var(--important-text);
+}
+
+.alert-caution {
+  background: var(--caution-bg);
+}
+
+.alert-caution > .alert-title {
+  color: var(--caution-text);
+}
+
+.alert-warning {
+  background: var(--warning-bg);
+}
+
+.alert-warning > .alert-title {
+  color: var(--warning-text);
+}
+
+.alert-translator {
+  border: 1px solid var(--border-strong);
+}
+
+.alert-translator > .alert-title {
+  color: var(--text-muted);
+}
+
+.checklist ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-inline-start: 1.75em;
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  inset: 0.5em auto auto 0.35em;
+  width: 0.4em;
+  height: 0.8em;
+  border: solid var(--tip-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.next-step a {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.next-step a:hover {
+  background: var(--hover);
+}
+
+.prose .panel > * + * {
+  margin-top: 1.25rem;
+}

@@ -1,0 +1,22 @@
+# 目次。ここに書いた順に並ぶ。
+# グループ 1 つが、MS Learn のラーニングパス 1 つ、または記事の分類 1 つに当たる。
+# items には、モジュールか記事の URL のパスを書く（ユニットは module.yml に書く）。
+
+- id: github-actions
+  title: GitHub Actionsでワークフローを自動化する（1/2）
+  description: GH-200向けのラーニングパスの前半です。ワークフローの基本からCI、Azureへのデプロイ、GitHub Scriptまでを学びます。
+  original: https://learn.microsoft.com/en-us/training/paths/github-actions/
+  items:
+    - /training/modules/github-actions-automate-tasks/
+    - /training/modules/github-actions-ci/
+    - /training/modules/github-actions-cd/
+    - /training/modules/automate-github-using-github-script/
+
+- id: github-actions-2
+  title: GitHub Actionsでワークフローを自動化する（2/2）
+  description: GH-200向けのラーニングパスの後半です。GitHub Packages、カスタムアクション、Enterpriseでの管理を学びます。
+  original: https://learn.microsoft.com/en-us/training/paths/github-actions-2/
+  items:
+    - /training/modules/github-actions-packages/
+    - /training/modules/create-custom-github-actions/
+    - /training/modules/manage-github-actions-enterprise/
