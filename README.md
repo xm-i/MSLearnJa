@@ -85,6 +85,56 @@ quiz:
           explanation: 解説
 ```
 
+## デプロイ
+
+タグをpushすると、`.github/workflows/deploy.yml`がビルドして、`dist/`の中身をサーバーの`/opt/mslearn.xm-i.net/`にrsyncで送ります。GitHubの**Actions**タブで**Deploy**を選び、手動で動かすこともできます。サーバーのフォルダーは`dist/`と同じ中身になるので、`dist/`にないファイルは消えます。
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+### 最初に1回だけすること
+
+1. **DNS**: `mslearn.xm-i.net`を、xm-i.netのほかのサイトと同じサーバーに向けます。
+2. **置き場所**: サーバーにフォルダーを作り、`deploy`ユーザーが書き込めるようにします。
+
+   ```sh
+   sudo mkdir -p /opt/mslearn.xm-i.net
+   sudo chown -R deploy:deploy /opt/mslearn.xm-i.net
+   ```
+
+3. **nginx**: このリポジトリの`infra/`にある2つのファイルを置いて、読み込み直します。
+
+   ```sh
+   sudo cp infra/mslearn-security-headers.conf /etc/nginx/snippets/
+   sudo cp infra/mslearn.xm-i.net.conf /etc/nginx/sites-available/
+   sudo ln -s /etc/nginx/sites-available/mslearn.xm-i.net.conf /etc/nginx/sites-enabled/
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+   証明書は、xm-i.netのCloudflare Origin証明書（`/etc/nginx/ssl/xm-i.net/`）を使います。`*.xm-i.net`か`mslearn.xm-i.net`が含まれているかは、次のコマンドで確かめられます。
+
+   ```sh
+   openssl x509 -noout -ext subjectAltName -in /etc/nginx/ssl/xm-i.net/cloudflare_origin.pem
+   ```
+
+4. **Secret**: GitHubの**Settings > Secrets and variables > Actions**に、次の3つを登録します。1つでも足りないと、サーバーにつなぐ前に止まります。
+
+   | 名前                 | 中身                                                           |
+   | -------------------- | -------------------------------------------------------------- |
+   | `DEPLOY_HOST`        | サーバーのホスト名かIPアドレス                                 |
+   | `DEPLOY_SSH_KEY`     | `deploy`ユーザーで入るためのSSH秘密鍵                          |
+   | `DEPLOY_KNOWN_HOSTS` | サーバーのホスト鍵。接続先が本物のサーバーかを確かめるのに使う |
+
+   `DEPLOY_KNOWN_HOSTS`には、サーバーの上で次のコマンドを動かして出た行を、すべて登録します。`<DEPLOY_HOST>`は、上の`DEPLOY_HOST`と同じ値に変えてください。
+
+   ```sh
+   for key in /etc/ssh/ssh_host_*_key.pub; do
+     printf '[<DEPLOY_HOST>]:30532 %s\n' "$(cut -d' ' -f1,2 "$key")"
+   done
+   ```
+
 ## 公開と権利
 
 このサイトは個人が作った非公式のもので、Microsoftが作成、承認、後援したものではありません。
@@ -102,5 +152,5 @@ quiz:
 - `plugins/content/` `content/`を読んでVueのページに変える、Viteのプラグイン
 - `shared/` プラグインと画面の両方で使う型
 - `src/` 画面。サイトの名前は`src/site.ts`、色と文字は`src/styles/base.css`
-- `infra/` サーバーの設定例
+- `infra/` サーバーの設定（nginx）
 - `.claude/skills/translate-learn/` 翻訳用のスキル（訳し方、用語集、英語の取り込みと突き合わせ）

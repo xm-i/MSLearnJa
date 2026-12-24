@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # ワークフローの Actions はコミット SHA で固定しているため、更新は Dependabot に任せる
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
